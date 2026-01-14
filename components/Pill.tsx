@@ -39,9 +39,9 @@ export const Pill: React.FC<PillProps> = ({ onClick, isClicking }) => {
         <div className="absolute top-0 left-0 w-full h-[60%] bg-gradient-to-b from-white/40 to-transparent rounded-t-full pointer-events-none"></div>
       </div>
       
-      {/* Text Label Below */}
-      <div className="absolute -bottom-16 left-0 right-0 text-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span className="bg-black/80 text-green-400 font-mono text-xs px-3 py-1 rounded-full border border-green-500/20 tracking-widest uppercase">
+      {/* Text Label - Moved to top to avoid overlap */}
+      <div className="absolute -top-12 left-0 right-0 text-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <span className="bg-black/80 text-green-400 font-mono text-xs px-3 py-1 rounded-full border border-green-500/20 tracking-widest uppercase shadow-lg">
             Click to Pump
         </span>
       </div>

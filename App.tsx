@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Pill } from './components/Pill';
 import { INITIAL_UPGRADES, getIcon } from './constants';
 import { Upgrade, FloatingText } from './types';
-import { Coins, Zap, Activity, TrendingUp } from 'lucide-react';
+import { Coins, Zap, Activity, TrendingUp, MousePointer2 } from 'lucide-react';
 
 export default function App() {
   // --- State ---
@@ -101,11 +101,13 @@ export default function App() {
       {/* --- Header --- */}
       <header className="relative z-20 flex items-center justify-between px-6 py-6 max-w-7xl mx-auto w-full">
         <div className="flex items-center gap-3">
-           <div className="w-10 h-10 bg-gradient-to-tr from-green-400 to-emerald-600 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(52,211,153,0.3)]">
-              <span className="text-black font-black text-lg">P</span>
+           {/* New Cursor Logo */}
+           <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)] relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-tr from-gray-100 to-gray-300 opacity-50"></div>
+              <MousePointer2 className="text-black fill-black relative z-10 transform -rotate-12 translate-y-0.5 translate-x-[-1px]" size={24} />
            </div>
            <div>
-              <h1 className="font-bold text-xl tracking-tight leading-none">Pump.Click</h1>
+              <h1 className="font-bold text-xl tracking-tight leading-none">The Cursor</h1>
               <span className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">The Degen Sim</span>
            </div>
         </div>
@@ -125,7 +127,7 @@ export default function App() {
             {/* Stats Display */}
             <div className="text-center relative">
                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-[100px] font-bold text-white/5 select-none pointer-events-none whitespace-nowrap blur-sm">
-                    PUMP IT
+                    CURSOR
                 </div>
                 <h2 className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] mb-2">Current Balance</h2>
                 <div className="flex items-baseline justify-center gap-2">
@@ -133,7 +135,7 @@ export default function App() {
                         {Math.floor(balance).toLocaleString()}
                     </span>
                 </div>
-                <span className="text-green-500 font-bold text-lg tracking-wider">$PUMP</span>
+                <span className="text-green-500 font-bold text-lg tracking-wider">$CURSOR</span>
             </div>
 
             {/* The Pill */}
@@ -182,7 +184,7 @@ export default function App() {
                         <Coins className="text-purple-400" size={20} /> 
                         Upgrade Station
                     </h3>
-                    <p className="text-xs text-gray-500 mt-1">Spend $PUMP to increase stats</p>
+                    <p className="text-xs text-gray-500 mt-1">Spend $CURSOR to increase stats</p>
                 </div>
                 <div className="bg-green-500/10 border border-green-500/20 rounded-full px-3 py-1 flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
@@ -241,7 +243,7 @@ export default function App() {
                                         <span className={canAfford ? 'text-green-400' : 'text-gray-600'}>
                                             {currentCost.toLocaleString()}
                                         </span>
-                                        <span className="text-[10px] text-gray-600 uppercase">$PUMP</span>
+                                        <span className="text-[10px] text-gray-600 uppercase">$CURSOR</span>
                                     </div>
                                     {canAfford && (
                                         <TrendingUp size={14} className="text-green-500 opacity-0 group-hover:opacity-100 transition-opacity" />
